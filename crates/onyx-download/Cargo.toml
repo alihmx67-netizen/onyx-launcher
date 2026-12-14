@@ -1,0 +1,21 @@
+[package]
+name = "onyx-download"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+onyx-core = { workspace = true }
+onyx-http = { workspace = true }
+tokio = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha1 = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+tracing = { workspace = true }
+futures-util = { workspace = true }
+parking_lot = { workspace = true }
+
+[dev-dependencies]
+uuid = { workspace = true }

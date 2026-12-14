@@ -1,0 +1,29 @@
+{
+  "id": "onyx_client",
+  "name": "ONYX Native Client",
+  "version": "1.0.0",
+  "description": "The official ONYX client: HUD system, Click GUI, themes, notifications, profiles and quality-of-life modules. No cheat functionality by design.",
+  "authors": ["ONYX Team"],
+  "website": "https://example.invalid/onyx-client",
+  "minecraft_versions": "*",
+  "loader_version": ">=1.0.0 <2.0.0",
+  "java_versions": ">=8 <26",
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "incompatible": []
+  },
+  "environment": "client",
+  "entrypoints": {
+    "main": ["net.onyx.client.OnyxClientMod"],
+    "client": ["net.onyx.client.OnyxClientMod"]
+  },
+  "events": {
+    "listens": ["OnKeyPress", "OnRender", "OnClientTick", "OnGameStart", "OnGameStop"],
+    "commands": ["onyxclient"]
+  },
+  "transformations": {},
+  "permissions": ["filesystem.config"],
+  "license": "MIT",
+  "icon": "assets/onyx_client/icon.png"
+}

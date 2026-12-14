@@ -1,0 +1,30 @@
+// onyx-loader-impl - the loader implementation.
+// Depends on: onyx-loader-api (this Gradle root) and onyx-api (sibling Gradle root ../api).
+
+dependencies {
+    implementation project(':onyx-loader-api')
+
+    // onyx-api jar from the sibling Gradle root.
+    // Build order: (1) gradle :onyx-loader-api:build  (2) gradle build in ../api  (3) gradle build here.
+    // scripts/build-loader.ps1 produces the same jars with the plain JDK jar tool as a fallback.
+    def onyxApiJar = file("${rootProject.projectDir}/../api/onyx-api/build/libs/onyx-api-1.0.0.jar")
+    if (onyxApiJar.exists()) {
+        implementation files(onyxApiJar)
+    } else {
+        logger.warn("ONYX: ../api/onyx-api jar not found; run the 'api' Gradle root first (see loader/README.md)")
+    }
+
+    // ASM 9.7 (optional; downloaded to loader/libs by scripts/verify-loader.ps1).
+    // Required only for the "access" transformation kind.
+    def libsDir = file("${rootProject.projectDir}/libs")
+    ['asm-9.7.jar', 'asm-tree-9.7.jar', 'asm-commons-9.7.jar'].each { name ->
+        def asmJar = new File(libsDir, name)
+        if (asmJar.exists()) {
+            implementation files(asmJar)
+        }
+    }
+}
+
+jar {
+    archiveBaseName = 'onyx-loader-impl'
+}

@@ -1,0 +1,33 @@
+// ONYX Native Loader - root Gradle build.
+// Modules: onyx-loader-api (public API, no dependencies),
+//          onyx-loader-impl (implementation; depends on onyx-loader-api + onyx-api).
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'net.onyx'
+    version = '1.0.0'
+
+    // Spec target: Java toolchain 17. If only a newer JDK (e.g. 25) is installed,
+    // override with: gradle build -PonyxJavaVersion=25  (or set onyxJavaVersion in gradle.properties).
+    def onyxJavaVersion = (providers.gradleProperty('onyxJavaVersion').orElse('17').get()) as Integer
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(onyxJavaVersion)
+        }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    javadoc {
+        options.encoding = 'UTF-8'
+        options.memberLevel = JavadocMemberLevel.PUBLIC
+    }
+
+    tasks.withType(Jar).configureEach {
+        preserveFileTimestamps = true
+        reproducibleFileOrder = true
+    }
+}

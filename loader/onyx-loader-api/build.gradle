@@ -1,0 +1,12 @@
+// onyx-loader-api - the public API for ONYX mods. Zero external dependencies.
+// Primary verification path is plain javac (see scripts/verify-loader.ps1);
+// Gradle is the official build.
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+jar {
+    archiveBaseName = 'onyx-loader-api'
+}

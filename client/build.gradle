@@ -1,0 +1,58 @@
+// Gradle build for the ONYX Native Client (optional - scripts/verify-client.ps1
+// builds it with plain javac/java, exactly like the loader).
+plugins {
+    id 'java'
+}
+
+group = 'net.onyx'
+version = '1.0.0'
+
+java {
+    toolchain {
+        // Compile with whatever JDK runs Gradle (>= 8); the emitted bytecode
+        // is pinned to Java 8 (class v52) via options.release below, so the
+        // same client jar loads on Java 8 through the latest JVM.
+        languageVersion = JavaLanguageVersion.of(
+                providers.gradleProperty('onyxJavaVersion')
+                        .orElse(JavaVersion.current().getMajorVersion().toString()).get())
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    // Java 8 bytecode (class v52) - matches the loader + api jars, so the
+    // client runs on old-version games launched with Java 8 as well as on
+    // any newer JVM (no UnsupportedClassVersionError).
+    options.release = 8
+    options.compilerArgs << '-Xlint:-options'
+}
+
+dependencies {
+    // The client compiles against the APIs only; the loader provides both at
+    // runtime through the shared parent classloader.
+    compileOnly files("../loader/onyx-loader-api/build/libs/onyx-loader-api-1.0.0.jar")
+    compileOnly files("../api/onyx-api/build/libs/onyx-api-1.0.0.jar")
+    // JNA powers the cross-version overlay (Win32 window tracking, click-through
+    // styles, global input hooks). compileOnly + runtimeOnly so Gradle runs/tests
+    // see it; the jars are also packaged into the mod jar under libs/ below.
+    def jnaJars = files("libs/jna-5.14.0.jar", "libs/jna-platform-5.14.0.jar")
+    compileOnly jnaJars
+    runtimeOnly jnaJars
+}
+
+jar {
+    archiveBaseName = 'onyx-client'
+    // place onyx.mod.json at the jar root (ONYX mod format requirement)
+    from(rootDir) {
+        include 'onyx.mod.json'
+    }
+    // package the JNA jars inside the mod jar (runtimeInclude). NOTE: a nested
+    // jar is only usable when the runtime classloader supports it; the honest
+    // runtime contract is the classpath check in OverlayRuntime.isJnaPresent()
+    // - if the loader/platform classpath does not provide JNA, the overlay
+    // disables itself with "overlay disabled: JNA missing" and the client
+    // keeps working without drawing.
+    from(fileTree('libs') { include 'jna-*.jar' }) {
+        into 'libs'
+    }
+}

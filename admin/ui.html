@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ONYX Publisher</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a0711;
+        --panel: #151022;
+        --panel-2: #1d1530;
+        --border: rgba(233, 230, 242, 0.1);
+        --border-strong: rgba(124, 58, 237, 0.5);
+        --text: #ece9f5;
+        --muted: #9f97b8;
+        --primary: #7c3aed;
+        --primary-2: #a78bfa;
+        --accent: #22d3ee;
+        --ok: #34d399;
+        --danger: #f87171;
+        --warn: #fbbf24;
+        --radius: 16px;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(900px 500px at 85% -10%, rgba(124, 58, 237, 0.22), transparent 60%),
+          radial-gradient(700px 420px at -10% 20%, rgba(34, 211, 238, 0.08), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font: 14px/1.6 "Segoe UI", system-ui, -apple-system, "Noto Sans Arabic", sans-serif;
+      }
+      .shell { max-width: 1060px; margin: 0 auto; padding: 28px 20px 60px; }
+      header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+      .logo {
+        width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+        background: linear-gradient(145deg, rgba(124, 58, 237, 0.95), rgba(34, 211, 238, 0.75));
+        box-shadow: 0 0 26px rgba(124, 58, 237, 0.45); font-weight: 800; font-size: 18px;
+      }
+      .brand h1 { margin: 0; font-size: 23px; letter-spacing: 0.4px; }
+      .brand p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+      .spacer { flex: 1; }
+      .badge {
+        border: 1px solid var(--border); background: rgba(52, 211, 153, 0.08); color: var(--ok);
+        padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+      }
+      .lang {
+        border: 1px solid var(--border); background: var(--panel); color: var(--text);
+        border-radius: 10px; padding: 7px 11px; cursor: pointer; font: inherit; font-size: 12px;
+      }
+      .lang:hover { border-color: var(--border-strong); }
+      .intro {
+        display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin-bottom: 20px;
+        border: 1px solid rgba(34, 211, 238, 0.22); background: rgba(34, 211, 238, 0.06);
+        border-radius: var(--radius); color: #b9eef6; font-size: 13px;
+      }
+      .intro .dot {
+        width: 9px; height: 9px; margin-top: 7px; border-radius: 50%; background: var(--accent);
+        box-shadow: 0 0 12px var(--accent); flex: 0 0 auto;
+      }
+      form { display: grid; gap: 18px; }
+      .card {
+        background: linear-gradient(180deg, rgba(29, 21, 48, 0.9), rgba(21, 16, 34, 0.92));
+        border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+        box-shadow: var(--shadow);
+      }
+      .card h2 {
+        display: flex; align-items: center; gap: 9px; margin: 0 0 16px; font-size: 15px;
+        letter-spacing: 0.2px;
+      }
+      .card h2 span {
+        width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center;
+        background: rgba(124, 58, 237, 0.2); color: var(--primary-2); font-size: 12px;
+      }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .field { display: grid; gap: 6px; margin-bottom: 14px; }
+      .field:last-child { margin-bottom: 0; }
+      label { font-size: 12.5px; font-weight: 600; color: #d7d2e6; }
+      input, select, textarea {
+        width: 100%; border: 1px solid var(--border); background: #0f0b18; color: var(--text);
+        border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 13px; outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+      }
+      input:focus, select:focus, textarea:focus {
+        border-color: var(--border-strong); box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+      }
+      textarea { min-height: 120px; resize: vertical; }
+      .row { display: flex; gap: 8px; align-items: stretch; }
+      .row input { flex: 1; }
+      .hint { margin: 2px 0 0; color: var(--muted); font-size: 11.5px; }
+      button {
+        border: 1px solid var(--border); background: var(--panel); color: var(--text);
+        border-radius: 10px; padding: 10px 14px; font: inherit; font-size: 12.5px;
+        font-weight: 600; cursor: pointer; white-space: nowrap;
+      }
+      button:hover:not(:disabled) { border-color: var(--border-strong); }
+      button:disabled { opacity: 0.55; cursor: wait; }
+      button.primary {
+        border: 0; background: linear-gradient(135deg, var(--primary), #a855f7);
+        padding: 12px 26px; box-shadow: 0 0 22px rgba(124, 58, 237, 0.38);
+      }
+      button.ghost { background: transparent; }
+      .actions { display: flex; justify-content: flex-end; }
+      .status { min-height: 20px; font-size: 12.5px; }
+      .status.error { color: var(--danger); white-space: pre-wrap; }
+      .status.ok { color: var(--ok); }
+      .result { border-color: rgba(52, 211, 153, 0.3); }
+      .kv { display: grid; grid-template-columns: 150px 1fr; gap: 8px 14px; font-size: 12.5px; }
+      .kv dt { color: var(--muted); }
+      .kv dd { margin: 0; word-break: break-all; }
+      .mono { font-family: "Cascadia Mono", Consolas, monospace; font-size: 11.5px; direction: ltr; text-align: left; }
+      .sig {
+        max-height: 74px; overflow: auto; background: #0f0b18; border: 1px solid var(--border);
+        border-radius: 9px; padding: 8px 10px;
+      }
+      .mini {
+        padding: 4px 8px; font-size: 11px; border-radius: 7px; margin-inline-start: 6px;
+        vertical-align: middle;
+      }
+      .files { margin: 10px 0 0; padding: 0; list-style: none; font-size: 11.5px; color: var(--muted); }
+      .files li { padding: 3px 0; word-break: break-all; }
+      .verify-row { display: flex; gap: 8px; }
+      .verify-row input { flex: 1; }
+      footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 11.5px; }
+      @media (max-width: 720px) {
+        .grid { grid-template-columns: 1fr; }
+        .kv { grid-template-columns: 1fr; gap: 2px; }
+        header { flex-wrap: wrap; }
+        .badge { order: 4; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="logo">OX</div>
+        <div class="brand">
+          <h1>ONYX Publisher</h1>
+          <p data-i18n="tagline"></p>
+        </div>
+        <div class="spacer"></div>
+        <span class="badge" data-i18n="badge"></span>
+        <button class="lang" id="lang">EN</button>
+      </header>
+
+      <div class="intro">
+        <i class="dot"></i>
+        <div>
+          <strong data-i18n="introTitle"></strong>
+          <div data-i18n="introBody" style="margin-top: 2px"></div>
+        </div>
+      </div>
+
+      <form id="publish-form" autocomplete="off">
+        <section class="card">
+          <h2><span>1</span><b data-i18n="buildTitle"></b></h2>
+          <div class="field">
+            <label for="artifact" data-i18n="artifact"></label>
+            <div class="row">
+              <input id="artifact" dir="ltr" placeholder="C:\...\ONYX Launcher_2.0.1_x64-setup.exe" />
+              <button type="button" id="latest" data-i18n="useLatest"></button>
+            </div>
+            <p class="hint" data-i18n="buildHint"></p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span>2</span><b data-i18n="releaseTitle"></b></h2>
+          <div class="grid">
+            <div class="field">
+              <label for="version" data-i18n="version"></label>
+              <input id="version" dir="ltr" placeholder="2.0.1" />
+              <p class="hint" data-i18n="versionHint"></p>
+            </div>
+            <div class="field">
+              <label for="channel" data-i18n="channel"></label>
+              <select id="channel">
+                <option value="stable" data-i18n="chStable"></option>
+                <option value="beta" data-i18n="chBeta"></option>
+                <option value="nightly" data-i18n="chNightly"></option>
+              </select>
+              <p class="hint" data-i18n="channelHint"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notes" data-i18n="notes"></label>
+            <textarea id="notes" data-i18n-placeholder="notesHint"></textarea>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span>3</span><b data-i18n="publishTitle"></b></h2>
+          <div class="field">
+            <label for="feed" data-i18n="feed"></label>
+            <input id="feed" dir="ltr" placeholder="https://updates.example.com/onyx" />
+            <p class="hint" data-i18n="feedHint"></p>
+          </div>
+          <div class="field">
+            <label for="output" data-i18n="output"></label>
+            <input id="output" dir="ltr" />
+            <p class="hint" data-i18n="outputHint"></p>
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="keyPath" data-i18n="key"></label>
+              <input id="keyPath" dir="ltr" />
+              <p class="hint" data-i18n="keyHint"></p>
+            </div>
+            <div class="field">
+              <label for="password" data-i18n="password"></label>
+              <input id="password" type="password" dir="ltr" autocomplete="new-password" />
+              <p class="hint" data-i18n="passwordHint"></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="publish" data-i18n="publish"></button>
+        </div>
+        <div class="status" id="status" role="status"></div>
+      </form>
+
+      <section class="card result" id="result" hidden>
+        <h2><span>✓</span><b data-i18n="resultTitle"></b></h2>
+        <dl class="kv">
+          <dt data-i18n="resultVersion"></dt><dd id="r-version"></dd>
+          <dt data-i18n="resultFeed"></dt><dd class="mono" id="r-feed"></dd>
+          <dt data-i18n="resultArtifact"></dt><dd class="mono" id="r-artifact"></dd>
+          <dt data-i18n="resultSig"></dt>
+          <dd><div class="mono sig" id="r-sig"></div><button class="mini ghost" data-copy="sig" data-i18n="copy"></button></dd>
+          <dt data-i18n="resultSha"></dt>
+          <dd><span class="mono" id="r-sha"></span><button class="mini ghost" data-copy="sha" data-i18n="copy"></button></dd>
+        </dl>
+        <ul class="files" id="r-files"></ul>
+      </section>
+
+      <section class="card" style="margin-top: 18px">
+        <h2><span>↧</span><b data-i18n="verifyTitle"></b></h2>
+        <p class="hint" style="margin: 0 0 10px" data-i18n="verifyHint"></p>
+        <div class="verify-row">
+          <input id="verify-feed" dir="ltr" placeholder="https://updates.example.com/onyx" />
+          <button type="button" id="verify" data-i18n="verify"></button>
+        </div>
+        <div class="status" id="verify-status" role="status"></div>
+      </section>
+
+      <form id="config-form" autocomplete="off">
+        <section class="card" style="margin-top: 18px">
+          <h2><span>☁</span><b data-i18n="configTitle"></b></h2>
+          <p class="hint" style="margin: 0 0 12px" data-i18n="configHint"></p>
+          <div class="grid">
+            <div class="field">
+              <label for="r2-account" data-i18n="r2Account"></label>
+              <input id="r2-account" dir="ltr" placeholder="023e105f4ecef8ad9ca31a8372d0c353" />
+            </div>
+            <div class="field">
+              <label for="r2-bucket" data-i18n="r2Bucket"></label>
+              <input id="r2-bucket" dir="ltr" placeholder="onyx" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="r2-token" data-i18n="r2Token"></label>
+            <input id="r2-token" type="password" dir="ltr" autocomplete="new-password" />
+            <p class="hint" data-i18n="r2TokenHint"></p>
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="r2-public" data-i18n="r2Public"></label>
+              <input id="r2-public" dir="ltr" placeholder="https://cdn.example.com/onyx" />
+              <p class="hint" data-i18n="r2PublicHint"></p>
+            </div>
+            <div class="field">
+              <label for="r2-prefix" data-i18n="r2Prefix"></label>
+              <input id="r2-prefix" dir="ltr" placeholder="public" />
+            </div>
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="api-base" data-i18n="apiBase"></label>
+              <input id="api-base" dir="ltr" placeholder="https://api.example.com" />
+            </div>
+            <div class="field">
+              <label for="api-key" data-i18n="apiKey"></label>
+              <input id="api-key" type="password" dir="ltr" autocomplete="new-password" />
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="primary" id="save-config" data-i18n="saveConfig"></button>
+          </div>
+          <div class="status" id="config-status" role="status"></div>
+        </section>
+      </form>
+
+      <footer data-i18n="footer"></footer>
+    </div>
+
+    <script>
+      const TOKEN = new URLSearchParams(location.search).get("token") || "";
+      const S = {
+        ar: {
+          tagline: "لوحة المالك لنشر تحديثات ONYX",
+          badge: "محلي · للمالك فقط",
+          introTitle: "أداة نشر مستقلة.",
+          introBody:
+            "لا تصل هذه اللوحة إلى حسابات اللاعبين أو بياناتهم إطلاقاً. سلطتها الوحيدة هي مفتاح توقيع التحديثات ومجلد النشر الذي تختاره أنت.",
+          buildTitle: "الملف الجاهز",
+          artifact: "مسار مثبّت NSIS",
+          useLatest: "استخدم آخر بناء",
+          buildHint: "اختر ONYX Launcher_x.x.x_x64-setup.exe من target\\release\\bundle\\nsis، أو استخدم آخر بناء تلقائياً.",
+          releaseTitle: "بيانات الإصدار",
+          version: "الإصدار",
+          versionHint: "يجب أن يطابق إصدار الملف نفسه. اللوحة تتحقق من ذلك قبل التوقيع.",
+          channel: "القناة",
+          chStable: "مستقرة",
+          chBeta: "تجريبية",
+          chNightly: "ليلية",
+          channelHint: "تكتب القناة داخل الموجز وتُنشئ latest-<channel>.json أيضاً.",
+          notes: "ملاحظات الإصدار",
+          notesHint: "اكتب ما الجديد… يظهر هذا النص داخل نافذة التحديث.",
+          publishTitle: "الموجز والتوقيع",
+          feed: "عنوان نشر التحديثات (HTTPS)",
+          feedHint: "المجلد العام الذي سترفع إليه latest.json والملف. يُسمح بـ http فقط للاختبار المحلي.",
+          output: "مجلد الإخراج",
+          outputHint: "ستُنسخ نسخة موقّعة من المثبّت ويُكتب latest.json هنا.",
+          key: "مفتاح التوقيع الخاص",
+          keyHint: "احتفظ بنسخة احتياطية منه؛ فقدانه يمنع إصدار تحديثات مستقبلية.",
+          password: "كلمة مرور المفتاح",
+          passwordHint: "تُستخدم للتوقيع فقط ولا تُحفظ على القرص.",
+          publish: "وقّع وأنشئ الموجز",
+          publishing: "جارٍ التحقق والتوقيع…",
+          resultTitle: "الموجز جاهز للنشر",
+          resultVersion: "الإصدار",
+          resultFeed: "رابط الموجز",
+          resultArtifact: "رابط الملف",
+          resultSig: "التوقيع",
+          resultSha: "SHA-256",
+          copy: "نسخ",
+          copied: "تم النسخ",
+          verifyTitle: "تحقق من الموجز المنشور",
+          verifyHint: "بعد رفع الملفات، تأكد أن الرابط العام يعرض الموجز الصحيح.",
+          verify: "تحقق",
+          verifying: "جارٍ التحقق…",
+          verifyOk: "الموجز يعمل — الإصدار {v}",
+          footer: "ONYX Publisher · أداة المالك · لا تصل إلى حسابات المستخدمين",
+          err: "خطأ",
+          noToken: "افتح الرابط الذي يحتوي على رمز المالك من الطرفية.",
+          required: "أكمل جميع الحقول المطلوبة.",
+          verifyFail: "تعذّر التحقق",
+          configTitle: "R2 ومفتاح ONYX API",
+          configHint:
+            "تُحفظ هذه القيم محلياً في admin/config.json. مفتاح R2 يبقى هنا فقط ولا يُرسل إلى اللانشر أو اللاعبين.",
+          r2Account: "Cloudflare Account ID",
+          r2Bucket: "R2 Bucket",
+          r2Token: "Cloudflare API Token (R2 Edit)",
+          r2TokenHint: "أنشئ Token من Cloudflare → My Profile → API Tokens بصلاحية R2 Edit.",
+          r2Public: "العنوان العام (Public Base URL)",
+          r2PublicHint: "رابط النطاق العام للـ Bucket، مثل https://cdn.example.com/onyx",
+          r2Prefix: "Prefix داخل الـ Bucket",
+          apiBase: "ONYX Store API URL",
+          apiKey: "مفتاح ONYX API",
+          saveConfig: "حفظ الإعدادات",
+          configSaved: "حُفظت الإعدادات",
+        },
+        en: {
+          tagline: "Owner control panel for ONYX updates",
+          badge: "Local · owner only",
+          introTitle: "A standalone publishing tool.",
+          introBody:
+            "This panel cannot read launcher accounts or user data. Its only authority is the updater signing key and the output folder you choose.",
+          buildTitle: "Built installer",
+          artifact: "NSIS installer path",
+          useLatest: "Use latest build",
+          buildHint: "Pick ONYX Launcher_x.x.x_x64-setup.exe from target\\release\\bundle\\nsis, or load the newest build automatically.",
+          releaseTitle: "Release details",
+          version: "Version",
+          versionHint: "Must match the installer's own version. The panel verifies this before signing.",
+          channel: "Channel",
+          chStable: "Stable",
+          chBeta: "Beta",
+          chNightly: "Nightly",
+          channelHint: "Stored in the manifest and also written as latest-<channel>.json.",
+          notes: "Release notes",
+          notesHint: "What changed… this appears inside the update prompt.",
+          publishTitle: "Feed & signing",
+          feed: "Public update base URL (HTTPS)",
+          feedHint: "The public folder where latest.json and the installer will live. HTTP is allowed only for local testing.",
+          output: "Output folder",
+          outputHint: "A signed copy of the installer and latest.json are written here.",
+          key: "Updater private key",
+          keyHint: "Back it up; losing it blocks all future updates.",
+          password: "Key password",
+          passwordHint: "Used only for signing and never written to disk.",
+          publish: "Sign & generate feed",
+          publishing: "Verifying and signing…",
+          resultTitle: "Feed ready to publish",
+          resultVersion: "Version",
+          resultFeed: "Feed URL",
+          resultArtifact: "Artifact URL",
+          resultSig: "Signature",
+          resultSha: "SHA-256",
+          copy: "Copy",
+          copied: "Copied",
+          verifyTitle: "Verify the public feed",
+          verifyHint: "After uploading the files, confirm the public URL serves the right manifest.",
+          verify: "Verify",
+          verifying: "Verifying…",
+          verifyOk: "Feed works — version {v}",
+          footer: "ONYX Publisher · owner tool · no user-account access",
+          err: "Error",
+          noToken: "Open the tokenized owner URL printed in the terminal.",
+          required: "Fill in every required field.",
+          verifyFail: "Verification failed",
+          configTitle: "R2 & ONYX API key",
+          configHint:
+            "Saved locally in admin/config.json. The R2 token stays here and is never sent to the launcher or players.",
+          r2Account: "Cloudflare Account ID",
+          r2Bucket: "R2 bucket",
+          r2Token: "Cloudflare API token (R2 Edit)",
+          r2TokenHint: "Create one under Cloudflare → My Profile → API Tokens with R2 Edit permission.",
+          r2Public: "Public base URL",
+          r2PublicHint: "The bucket's public domain, for example https://cdn.example.com/onyx",
+          r2Prefix: "Bucket prefix",
+          apiBase: "ONYX Store API URL",
+          apiKey: "ONYX API key",
+          saveConfig: "Save settings",
+          configSaved: "Settings saved",
+        },
+      };
+      let lang = localStorage.getItem("onyx.publisher.lang") || "ar";
+      const $ = (id) => document.getElementById(id);
+      const t = (key) => S[lang][key] ?? key;
+
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (S[lang][key]) el.textContent = t(key);
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+          const key = el.getAttribute("data-i18n-placeholder");
+          if (S[lang][key]) el.placeholder = t(key);
+        });
+        $("lang").textContent = lang === "ar" ? "EN" : "ع";
+        $("publish").textContent = $("publish").dataset.busy ? t("publishing") : t("publish");
+        $("latest").textContent = t("useLatest");
+        $("verify").textContent = $("verify").dataset.busy ? t("verifying") : t("verify");
+        document.querySelectorAll("[data-copy]").forEach((b) => (b.textContent = t("copy")));
+      }
+
+      async function api(path, options = {}) {
+        const response = await fetch(path, {
+          ...options,
+          headers: {
+            "content-type": "application/json",
+            "x-onyx-token": TOKEN,
+            ...(options.headers || {}),
+          },
+        });
+        const data = await response.json().catch(() => ({ ok: false, error: `HTTP ${response.status}` }));
+        if (!response.ok || !data.ok) throw new Error(data.error || `HTTP ${response.status}`);
+        return data;
+      }
+
+      function setStatus(el, message, tone) {
+        el.textContent = message || "";
+        el.className = `status${tone ? " " + tone : ""}`;
+      }
+
+      function showError(message) {
+        setStatus($("status"), `${t("err")}: ${message}`, "error");
+      }
+
+      function fillConfig(config) {
+        const r2 = config?.r2 || {};
+        const api = config?.onyxApi || {};
+        $("r2-account").value = r2.accountId || "";
+        $("r2-bucket").value = r2.bucket || "";
+        $("r2-token").value = r2.apiToken || "";
+        $("r2-public").value = r2.publicBaseUrl || "";
+        $("r2-prefix").value = r2.prefix || "";
+        $("api-base").value = api.baseUrl || "";
+        $("api-key").value = api.apiKey || "";
+      }
+
+      let state = null;
+      async function init() {
+        applyLang();
+        if (!TOKEN) {
+          showError(t("noToken"));
+          $("publish").disabled = true;
+          return;
+        }
+        try {
+          state = await api("/api/state");
+          $("version").value = state.version;
+          $("keyPath").value = state.defaultKey;
+          $("output").value = state.defaultOutput;
+          if (state.latestArtifact) $("artifact").value = state.latestArtifact;
+          fillConfig(state.config);
+          if (!state.keyExists) {
+            showError("Updater private key not found. Put it under keys/onyx-updater.key or choose another path.");
+          }
+        } catch (e) {
+          showError(e.message);
+        }
+      }
+
+      $("lang").addEventListener("click", () => {
+        lang = lang === "ar" ? "en" : "ar";
+        localStorage.setItem("onyx.publisher.lang", lang);
+        applyLang();
+      });
+
+      $("latest").addEventListener("click", () => {
+        if (!state?.latestArtifact) {
+          showError("No NSIS build found under target/release/bundle/nsis.");
+          return;
+        }
+        $("artifact").value = state.latestArtifact;
+        $("version").value = state.version;
+        setStatus($("status"), "", "");
+      });
+
+      $("publish-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const payload = {
+          artifactPath: $("artifact").value.trim(),
+          version: $("version").value.trim(),
+          channel: $("channel").value,
+          notes: $("notes").value,
+          feedBaseUrl: $("feed").value.trim(),
+          outputDir: $("output").value.trim(),
+          privateKeyPath: $("keyPath").value.trim(),
+          password: $("password").value,
+        };
+        if (!payload.artifactPath || !payload.version || !payload.feedBaseUrl || !payload.password) {
+          showError(t("required"));
+          return;
+        }
+        const button = $("publish");
+        button.disabled = true;
+        button.dataset.busy = "1";
+        button.textContent = t("publishing");
+        setStatus($("status"), t("publishing"), "");
+        try {
+          const result = await api("/api/publish", { method: "POST", body: JSON.stringify(payload) });
+          setStatus($("status"), "", "");
+          $("r-version").textContent = `${result.version} · ${result.channel}`;
+          $("r-feed").textContent = result.feedUrl;
+          $("r-artifact").textContent = result.artifactUrl;
+          $("r-sig").textContent = result.signature;
+          $("r-sha").textContent = result.sha256;
+          $("result").dataset.sig = result.signature;
+          $("result").dataset.sha = result.sha256;
+          const list = $("r-files");
+          list.textContent = "";
+          for (const file of result.files) {
+            const li = document.createElement("li");
+            li.textContent = file;
+            list.appendChild(li);
+          }
+          $("result").hidden = false;
+          $("verify-feed").value = result.feedUrl.replace(/\/latest\.json$/, "");
+          $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (e) {
+          showError(e.message);
+        } finally {
+          button.disabled = false;
+          delete button.dataset.busy;
+          button.textContent = t("publish");
+        }
+      });
+
+      document.querySelectorAll("[data-copy]").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const key = button.dataset.copy;
+          const value = $("result").dataset[key] || "";
+          try {
+            await navigator.clipboard.writeText(value);
+            button.textContent = t("copied");
+            setTimeout(() => (button.textContent = t("copy")), 1400);
+          } catch {
+            /* clipboard may be blocked; the value stays selectable */
+          }
+        });
+      });
+
+      $("verify").addEventListener("click", async () => {
+        const url = $("verify-feed").value.trim();
+        if (!url) {
+          setStatus($("verify-status"), t("required"), "error");
+          return;
+        }
+        const button = $("verify");
+        button.disabled = true;
+        button.dataset.busy = "1";
+        button.textContent = t("verifying");
+        setStatus($("verify-status"), t("verifying"), "");
+        try {
+          const result = await api("/api/verify", {
+            method: "POST",
+            body: JSON.stringify({ feedBaseUrl: url.replace(/\/latest\.json$/, "") }),
+          });
+          setStatus($("verify-status"), t("verifyOk").replace("{v}", result.version), "ok");
+        } catch (e) {
+          setStatus($("verify-status"), `${t("verifyFail")}: ${e.message}`, "error");
+        } finally {
+          button.disabled = false;
+          delete button.dataset.busy;
+          button.textContent = t("verify");
+        }
+      });
+
+      $("config-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const button = $("save-config");
+        button.disabled = true;
+        setStatus($("config-status"), "", "");
+        try {
+          const result = await api("/api/config", {
+            method: "POST",
+            body: JSON.stringify({
+              r2: {
+                accountId: $("r2-account").value,
+                bucket: $("r2-bucket").value,
+                apiToken: $("r2-token").value,
+                publicBaseUrl: $("r2-public").value,
+                prefix: $("r2-prefix").value,
+              },
+              onyxApi: {
+                baseUrl: $("api-base").value,
+                apiKey: $("api-key").value,
+              },
+            }),
+          });
+          fillConfig(result.config);
+          setStatus($("config-status"), t("configSaved"), "ok");
+        } catch (e) {
+          setStatus($("config-status"), `${t("err")}: ${e.message}`, "error");
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      init();
+    </script>
+  </body>
+</html>

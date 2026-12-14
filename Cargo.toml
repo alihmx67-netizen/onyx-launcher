@@ -1,0 +1,98 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/onyx-core",
+    "crates/onyx-http",
+    "crates/onyx-download",
+    "crates/onyx-versions",
+    "crates/onyx-javaruntime",
+    "crates/onyx-instances",
+    "crates/onyx-launch",
+    "crates/onyx-modrinth",
+    "crates/onyx-mods",
+    "crates/onyx-auth",
+    "crates/onyx-servers",
+    "crates/onyx-performance",
+    "crates/onyx-diagnostics",
+    "crates/onyx-store",
+    "sdk/onyx-sdk-lib",
+    "sdk/onyx-cli",
+    "app/src-tauri",
+]
+# The Tauri shell needs GUI system deps and is built explicitly:
+#   cargo build -p onyx-tauri
+default-members = [
+    "crates/onyx-core",
+    "crates/onyx-http",
+    "crates/onyx-download",
+    "crates/onyx-versions",
+    "crates/onyx-javaruntime",
+    "crates/onyx-instances",
+    "crates/onyx-launch",
+    "crates/onyx-modrinth",
+    "crates/onyx-mods",
+    "crates/onyx-auth",
+    "crates/onyx-servers",
+    "crates/onyx-performance",
+    "crates/onyx-diagnostics",
+    "crates/onyx-store",
+    "sdk/onyx-sdk-lib",
+    "sdk/onyx-cli",
+]
+
+[workspace.package]
+version = "2.0.4"
+edition = "2021"
+license = "proprietary"
+authors = ["ONYX Platform Team"]
+
+[workspace.dependencies]
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "gzip"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+chrono = { version = "0.4", features = ["serde"] }
+sha1 = "0.10"
+sha2 = "0.10"
+md-5 = "0.10"
+hex = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+dirs = "5"
+uuid = { version = "1", features = ["v4", "v3", "serde"] }
+sysinfo = "0.33"
+keyring = { version = "3", features = ["windows-native", "apple-native", "linux-native"] }
+futures-util = "0.3"
+rusqlite = { version = "0.32", features = ["bundled"] }
+clap = { version = "4", features = ["derive"] }
+tauri = { version = "2", features = [] }
+tauri-build = { version = "2", features = [] }
+tauri-plugin-shell = "2"
+tauri-plugin-updater = "2"
+parking_lot = "0.12"
+url = "2"
+
+# Internal crates
+onyx-core = { path = "crates/onyx-core" }
+onyx-http = { path = "crates/onyx-http" }
+onyx-download = { path = "crates/onyx-download" }
+onyx-versions = { path = "crates/onyx-versions" }
+onyx-javaruntime = { path = "crates/onyx-javaruntime" }
+onyx-instances = { path = "crates/onyx-instances" }
+onyx-launch = { path = "crates/onyx-launch" }
+onyx-modrinth = { path = "crates/onyx-modrinth" }
+onyx-mods = { path = "crates/onyx-mods" }
+onyx-auth = { path = "crates/onyx-auth" }
+onyx-servers = { path = "crates/onyx-servers" }
+onyx-performance = { path = "crates/onyx-performance" }
+onyx-diagnostics = { path = "crates/onyx-diagnostics" }
+onyx-store = { path = "crates/onyx-store" }
+onyx-sdk-lib = { path = "sdk/onyx-sdk-lib" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

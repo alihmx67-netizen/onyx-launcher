@@ -1,0 +1,19 @@
+[package]
+name = "onyx-servers"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+onyx-core = { workspace = true }
+onyx-http = { workspace = true }
+onyx-download = { workspace = true }
+onyx-versions = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+zip = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]

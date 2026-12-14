@@ -1,0 +1,42 @@
+[package]
+name = "onyx-tauri"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "ONYX Launcher desktop shell (Tauri 2)"
+
+[lib]
+name = "onyx_tauri_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { workspace = true }
+
+[dependencies]
+tauri = { workspace = true }
+tauri-plugin-shell = { workspace = true }
+tauri-plugin-updater = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tokio-util = "0.7"
+tracing = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+onyx-core = { workspace = true }
+onyx-http = { workspace = true }
+onyx-download = { workspace = true }
+onyx-versions = { workspace = true }
+onyx-javaruntime = { workspace = true }
+onyx-instances = { workspace = true }
+onyx-launch = { workspace = true }
+onyx-modrinth = { workspace = true }
+onyx-mods = { workspace = true }
+onyx-auth = { workspace = true }
+onyx-servers = { workspace = true }
+onyx-performance = { workspace = true }
+onyx-diagnostics = { workspace = true }
+onyx-store = { workspace = true }
+onyx-sdk-lib = { workspace = true }
+url = { workspace = true }

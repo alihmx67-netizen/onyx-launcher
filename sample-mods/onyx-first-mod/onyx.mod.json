@@ -1,0 +1,27 @@
+{
+  "id": "onyx_first_mod",
+  "name": "ONYX First Mod",
+  "version": "1.0.0",
+  "description": "The first sample mod for the ONYX native loader. Registers events, a command and a registry entry.",
+  "authors": ["ONYX Team"],
+  "website": "https://example.invalid/onyx-first-mod",
+  "minecraft_versions": "*",
+  "loader_version": ">=1.0.0 <2.0.0",
+  "dependencies": {
+    "required": [],
+    "optional": [],
+    "incompatible": []
+  },
+  "environment": "both",
+  "entrypoints": {
+    "main": ["com.example.firstmod.FirstMod"]
+  },
+  "events": {
+    "listens": ["OnGameStart", "OnPlayerJoin", "OnChatMessage"],
+    "commands": ["hello"]
+  },
+  "transformations": {},
+  "permissions": [],
+  "license": "MIT",
+  "icon": "assets/onyx_first_mod/icon.png"
+}

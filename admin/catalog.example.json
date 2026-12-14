@@ -1,0 +1,16 @@
+[
+  {
+    "file": "onyx-first-mod-1.0.0.jar",
+    "id": "onyx_first_mod",
+    "name": "ONYX First Mod",
+    "version": "1.0.0",
+    "summary": "The official sample mod for the ONYX native loader.",
+    "description": "Registers events, a command and a registry entry. Source lives in sample-mods/onyx-first-mod.",
+    "authors": ["ONYX Team"],
+    "categories": ["Examples", "Utility"],
+    "loaders": ["onyx"],
+    "game_versions": ["*"],
+    "icon_url": null,
+    "homepage": null
+  }
+]

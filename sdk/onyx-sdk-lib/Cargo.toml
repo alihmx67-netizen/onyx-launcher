@@ -1,0 +1,14 @@
+[package]
+name = "onyx-sdk-lib"
+version.workspace = true
+edition.workspace = true
+description = "ONYX Mod SDK core: templates, validation, building — shared by CLI and launcher"
+
+[dependencies]
+onyx-core = { workspace = true }
+onyx-mods = { workspace = true }
+serde_json = { workspace = true }
+zip = { workspace = true }
+
+[dev-dependencies]
+uuid = { workspace = true }

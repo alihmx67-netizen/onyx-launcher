@@ -1,0 +1,21 @@
+// ONYX Modding API (net.onyx.api).
+// Depends on onyx-loader-api through the jar produced by the sibling ../loader
+// Gradle root (documented build order in api/README.md). No other dependencies.
+
+def loaderApiJar = file("${rootProject.projectDir}/../loader/onyx-loader-api/build/libs/onyx-loader-api-1.0.0.jar")
+if (!loaderApiJar.exists()) {
+    logger.warn("ONYX: onyx-loader-api jar not found; run 'gradle :onyx-loader-api:build' in ../loader first")
+}
+
+dependencies {
+    implementation files(loaderApiJar)
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+jar {
+    archiveBaseName = 'onyx-api'
+}

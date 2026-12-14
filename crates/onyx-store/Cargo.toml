@@ -1,0 +1,14 @@
+[package]
+name = "onyx-store"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+onyx-core = { workspace = true }
+onyx-http = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }

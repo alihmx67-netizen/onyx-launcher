@@ -1,0 +1,15 @@
+[package]
+name = "onyx-diagnostics"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+onyx-core = { workspace = true }
+onyx-download = { workspace = true }
+onyx-versions = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]

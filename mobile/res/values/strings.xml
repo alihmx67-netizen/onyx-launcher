@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ONYX Mobile</string>
+    <string name="picker_missing">No file picker available</string>
+    <string name="no_browser">No browser app available</string>
+</resources>

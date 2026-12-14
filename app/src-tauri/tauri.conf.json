@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ONYX Launcher",
+  "mainBinaryName": "ONYX Launcher",
+  "version": "2.0.4",
+  "identifier": "com.onyx.launcher",
+  "build": {
+    "frontendDist": "../../ui/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "ONYX Launcher",
+        "width": 1400,
+        "height": 860,
+        "minWidth": 1080,
+        "minHeight": 680,
+        "center": true,
+        "decorations": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ4NDlFRUY1MkZFODM0QkIKUldTN05PZ3Y5ZTVKU04yYWdxdlI2YWI5YnZZYWtvY2Z3Mms2b3A5U2ZaN3lCd3MxSkc1Sk5ZaXYK",
+      "requireSignedVersion": true,
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "headerImage": "icons/nsis-header.bmp",
+        "sidebarImage": "icons/nsis-sidebar.bmp",
+        "languages": ["English", "Arabic"],
+        "displayLanguageSelector": true,
+        "startMenuFolder": "ONYX"
+      }
+    }
+  }
+}

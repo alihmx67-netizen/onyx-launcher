@@ -1,0 +1,35 @@
+// Gradle template for the sample ONYX mod (optional - scripts/build-sample-mod.ps1
+// builds it with plain javac/jar).
+plugins {
+    id 'java'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    toolchain {
+        // Match the loader toolchain policy (see loader/README.md).
+        languageVersion = JavaLanguageVersion.of(providers.gradleProperty('onyxJavaVersion').orElse('17').get() as Integer)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    // stable class file version (ASM 9.7 compatibility for access transformers)
+    options.release = 21
+}
+
+dependencies {
+    // loader API + modding API jars (built by scripts/build-loader.ps1 or Gradle)
+    implementation files("../../../loader/onyx-loader-api/build/libs/onyx-loader-api-1.0.0.jar")
+    implementation files("../../../api/onyx-api/build/libs/onyx-api-1.0.0.jar")
+}
+
+jar {
+    archiveBaseName = 'onyx-first-mod'
+    // place onyx.mod.json at the jar root
+    from(rootProject.projectDir) {
+        include 'onyx.mod.json'
+    }
+}

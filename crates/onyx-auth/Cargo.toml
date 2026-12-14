@@ -1,0 +1,21 @@
+[package]
+name = "onyx-auth"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+onyx-core = { workspace = true }
+onyx-http = { workspace = true }
+onyx-launch = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+keyring = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+md-5 = { workspace = true }
+tracing = { workspace = true }
+sha2 = { workspace = true }
+rand_core = { version = "0.6", features = ["getrandom"] }
+
+[dev-dependencies]
